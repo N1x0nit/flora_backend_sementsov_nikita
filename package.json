@@ -1,0 +1,36 @@
+{
+  "name": "flora-backend",
+  "version": "1.1.0",
+  "private": true,
+  "description": "REST API for the Flora flower studio project",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "seed": "node src/scripts/seed.js",
+    "check": "node scripts/check-syntax.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "smoke": "node scripts/smoke-test.js",
+    "db:create": "node src/scripts/createDatabase.js",
+    "local": "npm run db:create && npm run dev"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "gravatar": "^1.8.2",
+    "joi": "^17.13.3",
+    "multer": "^2.0.2",
+    "pg": "^8.16.3",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.37.7",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "info": {
+    "name": "Flora API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "bouquetId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get all bouquets",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/bouquets"
+      }
+    },
+    {
+      "name": "Get bouquet by id",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/bouquets/{{bouquetId}}"
+      }
+    },
+    {
+      "name": "Create bouquet",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Summer Garden\",\n  \"description\": \"Roses, daisies and seasonal greenery\",\n  \"price\": 58,\n  \"category\": \"bright\",\n  \"label\": \"New\",\n  \"alt\": \"Bright seasonal bouquet\"\n}"
+        },
+        "url": "{{baseUrl}}/api/bouquets"
+      }
+    },
+    {
+      "name": "Update bouquet",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 60,\n  \"label\": \"Updated\"\n}"
+        },
+        "url": "{{baseUrl}}/api/bouquets/{{bouquetId}}"
+      }
+    },
+    {
+      "name": "Update favorite",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"favorite\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/bouquets/{{bouquetId}}/favorite"
+      }
+    },
+    {
+      "name": "Delete bouquet",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/bouquets/{{bouquetId}}"
+      }
+    }
+  ]
+}
